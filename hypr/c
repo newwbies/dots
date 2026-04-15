@@ -1,0 +1,38 @@
+[m[7m  GNU nano 8.7.1       /home/user/Documents/glitchcore/rofimenu.sh        Modified  
+[m#!/bin/bash
+
+[mif pgrep rofi; then
+[mpkill rofi
+
+[melse
+[mOPTIONS="App Menu\nWallpaper Menu"
+
+[mCHOICE=$(echo -e $OPTIONS | rofi -dmenu)
+
+[mif [ -z "$CHOICE" ]; then
+[mexit
+
+[melse
+[mcase $CHOICE in
+[m("App Menu")
+[m    rofi -show drun;
+[m      ;;
+[m("Wallpaper Menu")
+[m        $HOME/Documents/glitchcore/waybar/scripts/change-wallpaper.sh --choose;
+
+[mesac
+[mfi
+[mfi
+
+
+
+[m#!/bin/bash
+
+[mif pgrep -x rofi; then
+[m  pkill -x rofi
+[melse
+[m  OPTIONS="App Menu\nWallpaper Menu"
+[m  CHOICE=$(echo -e $OPTIONS | rofi -dmenu)
+[m[7mEnter line number, column number:                                                   
+[m[7m^G[27m Help              [7m^W[27m Begin of Paragr.  [7m^Y[27m First Line        [7m^T[27m Go To Text
+[m[7m^C[27m Cancel            [7m^O[27m End of Paragraph  [7m^V[27m Last Line
